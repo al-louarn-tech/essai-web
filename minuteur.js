@@ -61,5 +61,7 @@ export function formaterDuree(ms) {
 }
 
 export function formaterRetard(retardMs) {
-  return { sens: "retard", libelle: `Retard cumulé : ${formaterDuree(retardMs)}` };
+  // Arrondi à la seconde la plus proche : l'arrondi supérieur de formaterDuree sert au compte à rebours.
+  const arrondiMs = Math.round(retardMs / 1000) * 1000;
+  return { sens: "retard", libelle: `Retard cumulé : ${formaterDuree(arrondiMs)}` };
 }
