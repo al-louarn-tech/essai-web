@@ -1,4 +1,4 @@
-import { etatReunion, formaterDuree, lireOrdreDuJour } from "./minuteur.js";
+import { etatReunion, formaterDuree, formaterRetard, lireOrdreDuJour } from "./minuteur.js";
 
 const $ = (id) => document.getElementById(id);
 let ordreDuJour = [];
@@ -47,11 +47,10 @@ function afficher() {
   $("restant").textContent = termine ? "00:00" : formaterDuree(etat.restantMs);
   $("restant").classList.toggle("depasse", !termine && etat.restantMs < 0);
 
-  // Le retard est arrondi à la seconde la plus proche : l'arrondi supérieur de formaterDuree sert au compte à rebours.
-  const enAvance = etat.retardMs <= -500;
-  $("retard").textContent = `${enAvance ? "Avance" : "Retard"} cumulé${enAvance ? "e" : ""} : ${formaterDuree(Math.round(Math.abs(etat.retardMs) / 1000) * 1000)}`;
-  $("retard").classList.toggle("en-retard", etat.retardMs >= 500);
-  $("retard").classList.toggle("en-avance", enAvance);
+  const retard = formaterRetard(etat.retardMs);
+  $("retard").textContent = retard.libelle;
+  $("retard").classList.toggle("en-retard", retard.sens === "retard");
+  $("retard").classList.toggle("en-avance", retard.sens === "avance");
 
   [...$("liste-points").children].forEach((li, i) => {
     li.classList.toggle("fait", termine || i < etat.index);
