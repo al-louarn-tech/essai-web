@@ -40,6 +40,7 @@
 ## Boucle autonome
 
 - Un seul point d'arrêt demandé : plan court et seams à valider avant le premier test.
+- Suivi de la PR : abonnement aux événements GitHub, plus un point de contrôle de secours programmé par la session de sa propre initiative (non demandé, mal signalé, d'où la question « Quel point de contrôle ? »). Supprimé à la fusion sans s'être déclenché.
 - Après l'accord, déroulé seul : 11 cycles red/green sur les trois seams (16 tests au total), page, vérification dans Chromium avec horloge simulée, workflow Pages, commit et push.
 - Deux tests (compensation par l'avance) sont passés dès leur écriture, sans phase rouge : signalé plutôt que masqué.
 - La vérification dans le navigateur a trouvé un défaut que les tests ne voyaient pas (retard affiché 02:01 au lieu de 02:00), corrigé dans le câblage, hors seams testés.
@@ -50,3 +51,9 @@
 - Corrections demandées : le parseur acceptait « Point - -5 » comme 5 minutes, et « 0x10 » ou « 1e3 » comme durées ; l'arrondi du retard vivait dans app.js sans test.
 - Corrigées en 5 cycles red/green, chaque test rouge committé avant le code (preuve de la question 2), 22 tests au total. Un rouge dû à une erreur d'import a été remplacé par un rouge sur l'assertion, comme le module tests l'exige.
 - Non traitées (pas demandées) : les autres odeurs, le libellé « Terminer » sur le dernier point, la liste des fichiers publiés écrite en dur dans le workflow.
+
+## Fusion et publication
+
+- PR n° 1 fusionnée sur main le 16/12/2026 à 03:05 UTC (commit de fusion d280aa8, 13 commits).
+- Workflow « Publication GitHub Pages » déclenché par la fusion : jobs tests et publication en succès, déploiement github-pages créé à 03:05:22 UTC. La source Pages était donc bien réglée sur « GitHub Actions ».
+- La session ne peut pas ouvrir la page (hôte al-louarn-tech.github.io refusé par son réseau) : affichage confirmé par l'utilisateur.
