@@ -37,3 +37,14 @@ test("une durée négative est signalée au lieu d'être lue comme positive", ()
   assert.deepEqual(resultat.points, []);
   assert.deepEqual(resultat.erreurs.map((e) => e.ligne), [1]);
 });
+
+test("une durée en notation hexadécimale ou exponentielle est signalée", () => {
+  const resultat = lireOrdreDuJour("Budget - 0x10\nQuestions - 1e3");
+  assert.deepEqual(resultat.points, []);
+  assert.deepEqual(resultat.erreurs.map((e) => e.ligne), [1, 2]);
+});
+
+test("une durée décimale reste acceptée", () => {
+  const resultat = lireOrdreDuJour("Pause - 1.5");
+  assert.deepEqual(resultat.points, [{ titre: "Pause", minutes: 1.5 }]);
+});
