@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minuteur de réunion</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Minuteur de réunion</h1>
+
+    <section id="saisie">
+      <label for="ordre-du-jour">Ordre du jour, un point par ligne au format « Titre - minutes »</label>
+      <textarea id="ordre-du-jour" rows="8" spellcheck="false">Tour de table - 5
+Point budget - 10
+Questions diverses - 5</textarea>
+      <ul id="erreurs" class="erreurs" role="alert"></ul>
+      <button id="demarrer" type="button">Démarrer</button>
+    </section>
+
+    <section id="reunion" hidden>
+      <p id="titre-point" class="titre-point" aria-live="polite"></p>
+      <p class="restant"><span id="restant">00:00</span><span class="legende">restant sur ce point</span></p>
+      <p id="retard" class="retard"></p>
+      <ol id="liste-points" class="liste-points"></ol>
+      <div class="actions">
+        <button id="suivant" type="button">Point suivant</button>
+        <button id="reinitialiser" type="button" class="secondaire">Recommencer</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
