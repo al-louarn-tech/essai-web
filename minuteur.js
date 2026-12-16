@@ -39,7 +39,7 @@ export function lireOrdreDuJour(texte) {
     const minutes = Number(texteDuree);
     if (titre === "") {
       erreurs.push({ ligne: numero, message: "Titre manquant" });
-    } else if (texteDuree === "" || !Number.isFinite(minutes) || minutes <= 0) {
+    } else if (!/^\d+(\.\d+)?$/.test(texteDuree) || minutes <= 0) {
       erreurs.push({ ligne: numero, message: "Durée invalide (nombre de minutes supérieur à 0)" });
     } else {
       points.push({ titre, minutes });
