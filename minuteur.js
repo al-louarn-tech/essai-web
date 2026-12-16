@@ -59,3 +59,7 @@ export function formaterDuree(ms) {
   const minutesSecondes = `${deuxChiffres(minutes)}:${deuxChiffres(secondes)}`;
   return heures > 0 ? `${signe}${heures}:${minutesSecondes}` : `${signe}${minutesSecondes}`;
 }
+
+export function formaterRetard(retardMs) {
+  return { sens: "retard", libelle: `Retard cumulé : ${formaterDuree(retardMs)}` };
+}
