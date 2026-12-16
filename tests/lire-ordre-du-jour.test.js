@@ -31,3 +31,9 @@ test("un point sans titre est signalé", () => {
   assert.deepEqual(resultat.points, []);
   assert.deepEqual(resultat.erreurs.map((e) => e.ligne), [1]);
 });
+
+test("une durée négative est signalée au lieu d'être lue comme positive", () => {
+  const resultat = lireOrdreDuJour("Point - -5");
+  assert.deepEqual(resultat.points, []);
+  assert.deepEqual(resultat.erreurs.map((e) => e.ligne), [1]);
+});
