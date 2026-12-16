@@ -27,13 +27,15 @@ export function lireOrdreDuJour(texte) {
     const ligne = brute.trim();
     if (ligne === "") return;
     const numero = position + 1;
-    const separation = ligne.lastIndexOf("-");
-    if (separation === -1) {
+    // La durée est le dernier mot après un tiret ; elle peut commencer par un signe moins,
+    // pour que « Point - -5 » soit lu comme une durée -5 (refusée) et non comme le titre « Point - ».
+    const decoupe = ligne.match(/^(.*?)\s*-\s*(-?[^\s-]+)$/);
+    if (decoupe === null) {
       erreurs.push({ ligne: numero, message: "Durée manquante (format attendu : Titre - minutes)" });
       return;
     }
-    const titre = ligne.slice(0, separation).trim();
-    const texteDuree = ligne.slice(separation + 1).trim();
+    const titre = decoupe[1].trim();
+    const texteDuree = decoupe[2];
     const minutes = Number(texteDuree);
     if (titre === "") {
       erreurs.push({ ligne: numero, message: "Titre manquant" });
